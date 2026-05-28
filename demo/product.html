@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product — Najmat Al Rebat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <main class="container product-detail" id="main"></main>
+    <div id="site-footer"></div>
+    <script src="js/catalog.js"></script>
+    <script>
+      initPage("shop", async () => {
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get("slug");
+        const products = await loadProducts();
+        const product = getProductBySlug(products, slug);
+        const main = document.getElementById("main");
+
+        if (!product) {
+          main.innerHTML =
+            '<p class="error">Product not found. <a href="shop.html">Back to shop</a></p>';
+          return;
+        }
+
+        document.title = `${productTitle(product)} — ${t("brand")}`;
+        const altTitle =
+          getLang() === "ar" ? product.title_en : product.title_ar;
+
+        main.innerHTML = `
+          <div class="product-detail__gallery">
+            <img src="${productImage(product)}" alt="${productTitle(product)}" width="720" height="620" />
+          </div>
+          <div class="product-detail__info product-panel">
+            <div class="product-detail__meta">
+              <span class="chip">${categoryLabel(product.category)}</span>
+              <span class="chip">${t("sku")}: ${product.id}</span>
+              <span class="chip">${t("inStock")}</span>
+            </div>
+            <h1>${productTitle(product)}</h1>
+            <p class="product-detail__alt">${altTitle}</p>
+            <p class="product-detail__desc">${productDescription(product)}</p>
+            <div class="pricing-box">
+              <div class="pricing-box__row">
+                <span>${t("retail")}</span>
+                <strong>${formatPrice(product.price_retail)}</strong>
+              </div>
+              <div class="pricing-box__row">
+                <span>${t("wholesale")}</span>
+                <strong>${formatPrice(product.price_wholesale)}</strong>
+              </div>
+            </div>
+            <p class="product-detail__note">${t("cod")}</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="${whatsappUrl(product)}" target="_blank" rel="noopener">${t("addWhatsApp")}</a>
+              <a class="btn btn--outline" href="shop.html">${getLang() === "ar" ? "← المتجر" : "← Shop"}</a>
+            </div>
+          </div>
+        `;
+      });
+    </script>
+  </body>
+</html>

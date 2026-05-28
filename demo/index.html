@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Najmat Al Rebat — Moroccan Bath & Beauty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <section class="hero hero--home">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="hero__eyebrow" id="hero-eyebrow"></span>
+          <h1 id="hero-title"></h1>
+          <p class="hero__lead" id="hero-lead"></p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="shop.html" id="hero-shop"></a>
+            <a class="btn btn--ghost" href="#" id="hero-contact" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="trust-row" id="hero-pills"></div>
+        </div>
+        <div class="hero-showcase" aria-hidden="true">
+          <img class="hero-showcase__main" id="hero-main-image" src="" alt="" width="720" height="620" />
+          <div class="hero-showcase__card">
+            <span id="hero-card-label"></span>
+            <strong id="hero-card-title"></strong>
+            <small id="hero-card-price"></small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main id="main">
+      <section class="section section--compact">
+        <div class="container">
+          <div class="category-strip" id="category-strip"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section__head section__head--center">
+            <span class="section__eyebrow" id="featured-eyebrow"></span>
+            <h2 id="featured-heading"></h2>
+            <p id="featured-sub"></p>
+          </div>
+          <div class="product-grid product-grid--featured" id="featured-products"></div>
+          <div class="section__cta">
+            <a class="btn btn--outline" href="shop.html" id="view-all-link"></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container">
+          <div class="story-panel">
+            <div>
+              <span class="section__eyebrow" id="story-eyebrow"></span>
+              <h2 id="story-heading"></h2>
+              <p id="story-text"></p>
+            </div>
+            <div class="value-grid" id="value-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="salon-cta">
+            <div>
+              <span class="section__eyebrow" id="salon-eyebrow"></span>
+              <h2 id="salon-heading"></h2>
+              <p id="salon-text"></p>
+            </div>
+            <a class="btn btn--primary" href="#" id="salon-contact" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="js/catalog.js"></script>
+    <script>
+      const VALUE_COPY = {
+        en: [
+          {
+            title: "Premium Moroccan bath",
+            text: "Traditional black soap, hammam cream, rose water, and body-care rituals selected for everyday glow.",
+          },
+          {
+            title: "Fast UAE ordering",
+            text: "Order your favorite products on WhatsApp with cash on delivery available across the UAE.",
+          },
+          {
+            title: "Salon-quality care",
+            text: "Retail sizes for home customers and wholesale options for salons, spas, and beauty professionals.",
+          },
+        ],
+        ar: [
+          {
+            title: "تجربة مغربية راقية",
+            text: "صابون مغربي، كريم حمام، ماء ورد، وروتين عناية مختار لنضارة يومية.",
+          },
+          {
+            title: "طلب سريع داخل الإمارات",
+            text: "اطلبي منتجاتك المفضلة عبر واتساب مع توفر الدفع عند الاستلام داخل الإمارات.",
+          },
+          {
+            title: "عناية بجودة الصالونات",
+            text: "أحجام مناسبة للاستخدام المنزلي وخيارات جملة للصالونات والسبا وخبراء التجميل.",
+          },
+        ],
+      };
+
+      const HOME_COPY = {
+        en: {
+          heroEyebrow: "Sharjah, UAE · Moroccan beauty & salon supply",
+          heroTitle: "Authentic Moroccan hammam care for radiant skin.",
+          heroPills: ["Moroccan bath rituals", "Salon wholesale", "Cash on delivery", "UAE delivery"],
+          featuredEyebrow: "Signature rituals",
+          featuredHeading: "Best-selling products",
+          featuredSub: "Moroccan bath, skin care, hair care, and salon essentials in one curated collection.",
+          viewAll: "View full shop",
+          storyEyebrow: "Our ritual",
+          storyHeading: "Bring the Moroccan hammam feeling home.",
+          storyText:
+            "From beldi black soap and Kessa exfoliation to argan oil, rose water, and nourishing creams, every product is chosen for a simple, beautiful self-care routine.",
+          salonEyebrow: "For salons",
+          salonHeading: "Professional Moroccan bath supplies for salons.",
+          salonText:
+            "Salons and spas can request wholesale quantities, restock hammam essentials, and reorder quickly through WhatsApp.",
+        },
+        ar: {
+          heroEyebrow: "الشارقة · منتجات مغربية ومستلزمات صالونات",
+          heroTitle: "عناية الحمام المغربي الأصيلة لبشرة أكثر إشراقاً.",
+          heroPills: ["طقوس الحمام المغربي", "جملة الصالونات", "الدفع عند الاستلام", "توصيل داخل الإمارات"],
+          featuredEyebrow: "طقوس مختارة",
+          featuredHeading: "الأكثر طلباً",
+          featuredSub: "الحمام المغربي، العناية بالبشرة والشعر، ومستلزمات الصالونات في مجموعة واحدة.",
+          viewAll: "عرض كل المنتجات",
+          storyEyebrow: "روتين العناية",
+          storyHeading: "أحضري إحساس الحمام المغربي إلى بيتك.",
+          storyText:
+            "من الصابون البلدي وقفاز الكيس إلى زيت الأرغان وماء الورد والكريمات المغذية، كل منتج مختار لروتين عناية بسيط وجميل.",
+          salonEyebrow: "للصالونات",
+          salonHeading: "مستلزمات حمام مغربي احترافية للصالونات.",
+          salonText:
+            "يمكن للصالونات والسبا طلب كميات الجملة، إعادة تعبئة أساسيات الحمام المغربي، وإعادة الطلب بسرعة عبر واتساب.",
+        },
+      };
+
+      initPage("home", async () => {
+        const lang = getLang();
+        const copy = HOME_COPY[lang];
+        const products = await loadProducts();
+        const heroProduct = products.find((p) => p.slug === "complete-hammam-body-care-kit") ?? products[0];
+
+        document.getElementById("hero-eyebrow").textContent = copy.heroEyebrow;
+        document.getElementById("hero-title").textContent = copy.heroTitle;
+        document.getElementById("hero-lead").textContent = t("homeHero");
+        document.getElementById("hero-shop").textContent = t("shop");
+        const contactBtn = document.getElementById("hero-contact");
+        contactBtn.textContent = t("addWhatsApp");
+        contactBtn.href = whatsappGeneralUrl();
+        document.getElementById("hero-pills").innerHTML = copy.heroPills
+          .map((p) => `<span class="trust-pill">${p}</span>`)
+          .join("");
+        document.getElementById("hero-main-image").src = productImage(heroProduct);
+        document.getElementById("hero-card-label").textContent = t("featured");
+        document.getElementById("hero-card-title").textContent = productTitle(heroProduct);
+        document.getElementById("hero-card-price").textContent = formatPrice(heroProduct.price_retail);
+
+        document.getElementById("featured-eyebrow").textContent = copy.featuredEyebrow;
+        document.getElementById("featured-heading").textContent = copy.featuredHeading;
+        document.getElementById("featured-sub").textContent = copy.featuredSub;
+        document.getElementById("view-all-link").textContent = copy.viewAll;
+        document.getElementById("story-eyebrow").textContent = copy.storyEyebrow;
+        document.getElementById("story-heading").textContent = copy.storyHeading;
+        document.getElementById("story-text").textContent = copy.storyText;
+        document.getElementById("salon-eyebrow").textContent = copy.salonEyebrow;
+        document.getElementById("salon-heading").textContent = copy.salonHeading;
+        document.getElementById("salon-text").textContent = copy.salonText;
+        const salonContact = document.getElementById("salon-contact");
+        salonContact.textContent = t("addWhatsApp");
+        salonContact.href = whatsappGeneralUrl();
+
+        const uniqueCategories = [...new Set(products.map((p) => p.category))];
+        document.getElementById("category-strip").innerHTML = uniqueCategories
+          .map((category) => `<span class="category-chip">${categoryLabel(category)}</span>`)
+          .join("");
+
+        document.getElementById("value-grid").innerHTML = VALUE_COPY[lang]
+          .map(
+            (v) =>
+              `<article class="value-card reveal-on-scroll"><h3>${v.title}</h3><p>${v.text}</p></article>`
+          )
+          .join("");
+
+        document.getElementById("featured-products").innerHTML = products
+          .slice(0, 4)
+          .map(renderProductCard)
+          .join("");
+        bindQuickView(products);
+      });
+    </script>
+  </body>
+</html>

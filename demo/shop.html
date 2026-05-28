@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shop — Najmat Al Rebat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <main id="main">
+      <section class="page-hero">
+        <div class="container page-hero__inner">
+          <span class="section__eyebrow" id="shop-eyebrow"></span>
+          <h1 id="shop-heading"></h1>
+          <p id="shop-sub"></p>
+        </div>
+      </section>
+      <section class="section section--compact">
+      <div class="container">
+        <div class="category-strip" id="category-strip"></div>
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <script src="js/catalog.js"></script>
+    <script>
+      initPage("shop", async () => {
+        const lang = getLang();
+        document.getElementById("shop-eyebrow").textContent =
+          lang === "ar" ? "الحمام المغربي والعناية" : "Moroccan Bath & Beauty";
+        document.getElementById("shop-heading").textContent = t("allProducts");
+        document.getElementById("shop-sub").textContent =
+          lang === "ar"
+            ? "اختاري منتجات الحمام المغربي والعناية ومستلزمات الصالونات المفضلة لديك."
+            : "Choose your favorite Moroccan bath, beauty care, and salon supply products.";
+        const products = await loadProducts();
+        const uniqueCategories = [...new Set(products.map((p) => p.category))];
+        document.getElementById("category-strip").innerHTML = uniqueCategories
+          .map((category) => `<span class="category-chip">${categoryLabel(category)}</span>`)
+          .join("");
+        document.getElementById("product-grid").innerHTML = products
+          .map(renderProductCard)
+          .join("");
+        bindQuickView(products);
+      });
+    </script>
+  </body>
+</html>
