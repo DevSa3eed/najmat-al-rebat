@@ -48,14 +48,12 @@ const UI_STRINGS = {
     inStock: "In stock",
     contactUs: "Contact us",
     address: "Mubarak Center, Shop 28 — Sharjah, UAE",
-    phoneDisplay: "+971 56 962 1811",
-    phoneSecondary: "+971 55 504 1324",
     homeHero:
       "Authentic Moroccan hammam, argan, rose water, and salon essentials delivered across the UAE.",
   },
   ar: {
     brand: "نجمة الرباط",
-    tagline: "الحمام المغربي ومستحضرات التجميل ومستلزمات الصالونات — الشارقة، الإمارات",
+    tagline: "الحمام المغربي ومستحضرات التجميل ومستلزمات الصالونات ",
     shop: "المتجر",
     home: "الرئيسية",
     wholesale: "جملة الصالونات",
@@ -74,15 +72,12 @@ const UI_STRINGS = {
     inStock: "متوفر",
     contactUs: "تواصل معنا",
     address: "مركز المبارك، محل ٢٨ — الشارقة، الإمارات",
-    phoneDisplay: "+971 56 962 1811",
-    phoneSecondary: "+971 55 504 1324",
     homeHero:
       "منتجات الحمام المغربي والأرغان وماء الورد ومستلزمات الصالونات بتوصيل داخل الإمارات.",
   },
 };
 
 const WHATSAPP_NUMBER = "971569621811";
-const PHONE_SECONDARY = "971555041324";
 
 let productsCache = null;
 let currentLang = localStorage.getItem("nar-lang") || "ar";
